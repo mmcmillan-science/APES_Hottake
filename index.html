@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APES Hot Takes Rubric</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Figtree:wght@400;500;600&display=swap');
+
+  :root {
+    --fire-red: #D93025;
+    --fire-orange: #E8620A;
+    --fire-yellow: #F5A623;
+    --deep-charcoal: #1A1A1A;
+    --smoke: #2D2D2D;
+    --ash: #4A4A4A;
+    --warm-white: #FAF7F2;
+    --cream: #F0EBE3;
+    --score-4: #2E7D32;
+    --score-3: #1976D2;
+    --score-2: #E65100;
+    --score-1: #B71C1C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--deep-charcoal);
+    color: var(--warm-white);
+    font-family: 'Figtree', sans-serif;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 32px 64px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .flame-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--fire-red), var(--fire-orange), var(--fire-yellow), var(--fire-orange), var(--fire-red));
+    border-radius: 3px;
+    margin-bottom: 24px;
+    animation: flicker 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.85; }
+    100% { opacity: 1; }
+  }
+
+  .course-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--fire-orange);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 96px);
+    letter-spacing: 4px;
+    line-height: 0.9;
+    background: linear-gradient(135deg, var(--fire-yellow) 0%, var(--fire-orange) 40%, var(--fire-red) 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #C8B89A;
+    margin-bottom: 24px;
+  }
+
+  .total-points {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    padding: 8px 20px;
+    border-radius: 2px;
+  }
+
+  /* Score Legend */
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .legend-item {
+    padding: 12px 14px;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .legend-item .score-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .legend-item .score-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .l4 { background: rgba(46,125,50,0.25); border: 1px solid rgba(46,125,50,0.5); }
+  .l4 .score-num { color: #66BB6A; }
+  .l3 { background: rgba(25,118,210,0.2); border: 1px solid rgba(25,118,210,0.4); }
+  .l3 .score-num { color: #64B5F6; }
+  .l2 { background: rgba(230,81,0,0.2); border: 1px solid rgba(230,81,0,0.4); }
+  .l2 .score-num { color: #FFB74D; }
+  .l1 { background: rgba(183,28,28,0.2); border: 1px solid rgba(183,28,28,0.4); }
+  .l1 .score-num { color: #EF9A9A; }
+
+  /* Section divider */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--fire-orange);
+    margin-bottom: 10px;
+    margin-top: 40px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(232,98,10,0.3);
+  }
+
+  /* Rubric Table */
+  .rubric-block {
+    background: var(--smoke);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    border: 1px solid #3A3A3A;
+  }
+
+  .rubric-header {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr 1fr 1fr 60px;
+    background: #242424;
+    border-bottom: 2px solid var(--fire-red);
+  }
+
+  .rubric-header > div {
+    padding: 12px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .rubric-header .col-criterion { color: #C8B89A; }
+  .rubric-header .col-4 { color: #66BB6A; }
+  .rubric-header .col-3 { color: #64B5F6; }
+  .rubric-header .col-2 { color: #FFB74D; }
+  .rubric-header .col-1 { color: #EF9A9A; }
+  .rubric-header .col-pts { color: var(--fire-orange); text-align: center; }
+
+  .rubric-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr 1fr 1fr 60px;
+    border-bottom: 1px solid #3A3A3A;
+  }
+
+  .rubric-row:last-child { border-bottom: none; }
+
+  .rubric-row > div {
+    padding: 14px 14px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    border-right: 1px solid #3A3A3A;
+    vertical-align: top;
+  }
+
+  .rubric-row > div:last-child { border-right: none; }
+
+  .criterion-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    color: var(--warm-white);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .criterion-weight {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--fire-orange);
+    letter-spacing: 1px;
+  }
+
+  .col-4-cell { color: #A5D6A7; }
+  .col-3-cell { color: #90CAF9; }
+  .col-2-cell { color: #FFCC80; }
+  .col-1-cell { color: #EF9A9A; }
+
+  .col-pts-cell {
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Score bubbles in the pts column */
+  .score-bubble {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px dashed #4A4A4A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  /* Essay requirements */
+  .essay-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .essay-card {
+    background: var(--smoke);
+    border: 1px solid #3A3A3A;
+    border-radius: 6px;
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr 1fr 1fr 60px;
+  }
+
+  /* Totals bar */
+  .totals-bar {
+    background: #242424;
+    border: 1px solid var(--fire-red);
+    border-radius: 6px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  .totals-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: #C8B89A;
+  }
+
+  .totals-breakdown {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .total-item {
+    text-align: center;
+  }
+
+  .total-item .t-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    display: block;
+    line-height: 1;
+  }
+
+  .total-item .t-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #888;
+    text-transform: uppercase;
+  }
+
+  .t-pres .t-num { color: var(--fire-orange); }
+  .t-essay .t-num { color: #64B5F6; }
+  .t-total .t-num { 
+    color: var(--fire-yellow);
+    font-size: 48px;
+  }
+
+  .divider-slash {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: #3A3A3A;
+    line-height: 1;
+  }
+
+  /* Grade scale */
+  .grade-scale {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-top: 40px;
+  }
+
+  .grade-cell {
+    background: var(--smoke);
+    border: 1px solid #3A3A3A;
+    border-radius: 4px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .grade-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    display: block;
+  }
+
+  .grade-range {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #888;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .ga { color: #66BB6A; }
+  .gb { color: #64B5F6; }
+  .gc { color: #FFF176; }
+  .gd { color: #FFB74D; }
+  .gf { color: #EF9A9A; }
+
+  /* AP Exam connection note */
+  .ap-note {
+    background: rgba(232,98,10,0.08);
+    border-left: 3px solid var(--fire-orange);
+    padding: 16px 20px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #C8B89A;
+    line-height: 1.6;
+  }
+
+  .ap-note strong {
+    color: var(--fire-orange);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .flame-bar-bottom {
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--fire-red), var(--fire-orange), var(--fire-yellow), var(--fire-orange), var(--fire-red), transparent);
+    margin-top: 48px;
+    border-radius: 2px;
+  }
+
+  /* Student info */
+  .student-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .info-field {
+    border-bottom: 1px solid #4A4A4A;
+    padding-bottom: 6px;
+  }
+
+  .info-field label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .info-field .field-line {
+    height: 20px;
+  }
+
+  @media print {
+    body { background: white; color: #1A1A1A; }
+    .rubric-block { border-color: #ccc; }
+    h1 { -webkit-text-fill-color: #D93025; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="flame-bar"></div>
+    <div class="course-label">AP Environmental Science &bull; Final Project</div>
+    <h1>HOT TAKES</h1>
+    <div class="subtitle">A Presentation with Passion</div>
+    <span class="total-points">TOTAL: 48 POINTS</span>
+    <div class="flame-bar" style="margin-top:24px;"></div>
+  </div>
+
+  <!-- Student Info -->
+  <div class="student-info">
+    <div class="info-field">
+      <label>Student Name</label>
+      <div class="field-line"></div>
+    </div>
+    <div class="info-field">
+      <label>Period</label>
+      <div class="field-line"></div>
+    </div>
+    <div class="info-field">
+      <label>Topic</label>
+      <div class="field-line"></div>
+    </div>
+  </div>
+
+  <!-- Score Legend -->
+  <div class="section-label">Scoring Guide</div>
+  <div class="legend">
+    <div class="legend-item l4">
+      <span class="score-num">4</span>
+      <span class="score-label">Exemplary</span>
+    </div>
+    <div class="legend-item l3">
+      <span class="score-num">3</span>
+      <span class="score-label">Proficient</span>
+    </div>
+    <div class="legend-item l2">
+      <span class="score-num">2</span>
+      <span class="score-label">Developing</span>
+    </div>
+    <div class="legend-item l1">
+      <span class="score-num">1</span>
+      <span class="score-label">Beginning</span>
+    </div>
+  </div>
+
+  <!-- PRESENTATION RUBRIC -->
+  <div class="section-label" style="margin-top:24px;">Part I &mdash; Presentation (28 Points)</div>
+
+  <!-- Criterion 1 -->
+  <div class="rubric-block">
+    <div class="rubric-header">
+      <div class="col-criterion">Criterion</div>
+      <div class="col-4">4 &mdash; Exemplary</div>
+      <div class="col-3">3 &mdash; Proficient</div>
+      <div class="col-2">2 &mdash; Developing</div>
+      <div class="col-1">1 &mdash; Beginning</div>
+      <div class="col-pts">Score</div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">APES Content Accuracy</span>
+        <span class="criterion-weight">Science Foundation</span>
+      </div>
+      <div class="col-4-cell">Hot take is grounded in precise APES content. Scientific terminology is used correctly and meaningfully. All factual claims are accurate and reflect course-level understanding.</div>
+      <div class="col-3-cell">Hot take connects clearly to APES content. Most terminology is correct with minor imprecision. Facts are accurate with one small error that doesn't undermine the argument.</div>
+      <div class="col-2-cell">Hot take loosely relates to APES content. Terminology is inconsistent or misused. Two or more factual inaccuracies present.</div>
+      <div class="col-1-cell">APES connection is unclear or missing. Significant factual errors that indicate a misunderstanding of the relevant concept.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">Argumentative Claim</span>
+        <span class="criterion-weight">Hot Take Quality</span>
+      </div>
+      <div class="col-4-cell">Claim is bold, specific, and genuinely debatable. It takes a clear stance that is neither obvious nor impossible to defend. The opinion is original and interesting.</div>
+      <div class="col-3-cell">Claim is debatable and specific. Stance is clear but could be bolder or more original. Room for strong counterargument exists.</div>
+      <div class="col-2-cell">Claim is vague or too safe to spark real debate. Hard to identify a clear stance. Could be a statement of fact rather than an opinion.</div>
+      <div class="col-1-cell">No clear claim. Statement is either factually right/wrong or too broad to be a meaningful hot take.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">Evidence & Reasoning</span>
+        <span class="criterion-weight">Argumentation</span>
+      </div>
+      <div class="col-4-cell">Provides at least two pieces of specific, credible evidence from APES content. Reasoning explicitly connects evidence to the claim. Counterargument is acknowledged and addressed.</div>
+      <div class="col-3-cell">Provides two pieces of evidence, mostly specific. Reasoning connects to the claim but may skip a logical step. Counterargument may be briefly noted.</div>
+      <div class="col-2-cell">Evidence is general or only one piece is used. Reasoning is present but weak or underdeveloped. No counterargument addressed.</div>
+      <div class="col-1-cell">Little to no evidence provided. Reasoning is absent or does not connect to the claim.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">Real-World Application</span>
+        <span class="criterion-weight">Environmental Relevance</span>
+      </div>
+      <div class="col-4-cell">Hot take connects explicitly to a current environmental issue, policy, or scientific finding. Demonstrates understanding of how APES concepts operate in the real world.</div>
+      <div class="col-3-cell">Real-world connection is made but could be more current or specific. Demonstrates general understanding of environmental relevance.</div>
+      <div class="col-2-cell">Real-world connection is vague or implied. The environmental relevance feels forced or underdeveloped.</div>
+      <div class="col-1-cell">No real-world connection. Hot take exists in a vacuum without environmental context.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">Presentation Delivery</span>
+        <span class="criterion-weight">Communication</span>
+      </div>
+      <div class="col-4-cell">Presenter is confident, engaging, and passionate. Maintains eye contact, speaks clearly, and commands the room. Presentation sparks genuine audience response.</div>
+      <div class="col-3-cell">Presenter is mostly confident with occasional hesitation. Generally clear delivery. Audience is engaged for most of the presentation.</div>
+      <div class="col-2-cell">Presenter reads from notes or slides frequently. Delivery is flat or rushed. Audience engagement is minimal.</div>
+      <div class="col-1-cell">Presenter is difficult to understand or appears unprepared. Little to no audience engagement.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">Visual Design & Creativity</span>
+        <span class="criterion-weight">Presentation Quality</span>
+      </div>
+      <div class="col-4-cell">Slides or visuals are original, creative, and match the hot take's tone. Design choices enhance the argument. Visuals include relevant data, images, or media that support claims.</div>
+      <div class="col-3-cell">Visuals are clear and organized. Some creative choices present. Most visuals support the argument effectively.</div>
+      <div class="col-2-cell">Visuals are basic or disorganized. Limited creativity. Some visuals are irrelevant or do not support the argument.</div>
+      <div class="col-1-cell">Visuals are absent, illegible, or distracting. No apparent design effort.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">AP Exam Skill: FRQ Thinking</span>
+        <span class="criterion-weight">Explain &bull; Identify &bull; Describe</span>
+      </div>
+      <div class="col-4-cell">Student demonstrates AP-level thinking by clearly explaining mechanisms (not just what, but why and how). Uses precise environmental science vocabulary the way FRQ responses require.</div>
+      <div class="col-3-cell">Student explains concepts adequately with some use of AP-level vocabulary. Explanation goes beyond surface level but may miss one mechanism.</div>
+      <div class="col-2-cell">Explanation stays at the surface (what, not why). Limited use of AP vocabulary. Sounds more like a general claim than a scientific argument.</div>
+      <div class="col-1-cell">No explanation of mechanism. Response would not meet the minimum threshold of an AP FRQ explanation.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <!-- Presentation subtotal row -->
+    <div class="rubric-row" style="background: #1F1F1F;">
+      <div style="grid-column: 1 / 6; padding: 12px 14px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--fire-orange); text-transform: uppercase;">Presentation Subtotal &nbsp; /28</span>
+      </div>
+      <div class="col-pts-cell" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--fire-orange);">___</div>
+    </div>
+  </div>
+
+  <!-- ESSAY RUBRIC -->
+  <div class="section-label">Part II &mdash; Summative Essay (20 Points)</div>
+  <div class="rubric-block">
+    <div class="rubric-header">
+      <div class="col-criterion">Criterion</div>
+      <div class="col-4">4 &mdash; Exemplary</div>
+      <div class="col-3">3 &mdash; Proficient</div>
+      <div class="col-2">2 &mdash; Developing</div>
+      <div class="col-1">1 &mdash; Beginning</div>
+      <div class="col-pts">Score</div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">Claim Statement</span>
+        <span class="criterion-weight">Essay Requirement 1</span>
+      </div>
+      <div class="col-4-cell">Claim is stated clearly in the introduction. It is specific, arguable, and sets up a compelling essay. The hot take is unmistakable from the opening.</div>
+      <div class="col-3-cell">Claim is clearly stated but could be sharper. Hot take is identifiable but may lack full specificity.</div>
+      <div class="col-2-cell">Claim exists but is buried or vague. Reader must infer what the actual hot take is.</div>
+      <div class="col-1-cell">No discernible claim. Essay lacks a central argumentative stance.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">Evidence Integration</span>
+        <span class="criterion-weight">Essay Requirement 2</span>
+      </div>
+      <div class="col-4-cell">Evidence is specific, scientifically accurate, and drawn from APES content (data, case studies, environmental processes). Evidence is smoothly integrated with citation or attribution noted.</div>
+      <div class="col-3-cell">Evidence is relevant and mostly specific. One piece may be general. Evidence is present but integration is slightly awkward.</div>
+      <div class="col-2-cell">Evidence is vague or primarily anecdotal. Does not clearly connect to APES science. Little to no citation or attribution.</div>
+      <div class="col-1-cell">No evidence provided, or evidence contradicts the claim.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">Reasoning & Explanation</span>
+        <span class="criterion-weight">Essay Requirements 3 & 4</span>
+      </div>
+      <div class="col-4-cell">Reasoning is thorough and explicit. Student explains why they chose the topic AND clearly explains how it connects to APES content. Analysis is AP-level: mechanism-based, not just descriptive.</div>
+      <div class="col-3-cell">Reasoning addresses both requirements but one may be less developed. APES connection is present and mostly clear.</div>
+      <div class="col-2-cell">Reasoning is present for one requirement but missing or underdeveloped for the other. APES connection is asserted rather than explained.</div>
+      <div class="col-1-cell">Reasoning is absent. No explanation of choice or APES connection.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">Writing Quality</span>
+        <span class="criterion-weight">Voice, Mechanics & Format</span>
+      </div>
+      <div class="col-4-cell">Writing is confident and voice is strong. Essay is ~2 pages, Times New Roman 12pt, double spaced. Minimal grammar or spelling errors. Paragraphs are coherent and well-organized.</div>
+      <div class="col-3-cell">Writing is clear with minor errors. Meets formatting requirements. Organization is logical with a few weaker transitions.</div>
+      <div class="col-2-cell">Writing has frequent errors that distract from the argument. Formatting requirements partially met. Organization is unclear in places.</div>
+      <div class="col-1-cell">Writing is difficult to follow. Formatting requirements not met. Significant grammar and organization issues throughout.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <div class="rubric-row">
+      <div>
+        <span class="criterion-name">AP Science Practices</span>
+        <span class="criterion-weight">CED Alignment</span>
+      </div>
+      <div class="col-4-cell">Essay reflects AP Science Practices: student analyzes environmental systems, evaluates sources, and applies quantitative or qualitative reasoning where appropriate. Demonstrates synthesis across APES units.</div>
+      <div class="col-3-cell">Some AP Science Practices evident. Student analyzes and evaluates but may not synthesize across multiple APES concepts.</div>
+      <div class="col-2-cell">Limited evidence of AP Science Practices. Mostly descriptive rather than analytical. Stays within one APES concept without connecting broader systems.</div>
+      <div class="col-1-cell">No AP Science Practices evident. Essay reads as an opinion piece without scientific grounding.</div>
+      <div class="col-pts-cell"><div class="score-bubble"></div></div>
+    </div>
+
+    <!-- Essay subtotal -->
+    <div class="rubric-row" style="background: #1F1F1F;">
+      <div style="grid-column: 1 / 6; padding: 12px 14px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #64B5F6; text-transform: uppercase;">Essay Subtotal &nbsp; /20</span>
+      </div>
+      <div class="col-pts-cell" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #64B5F6;">___</div>
+    </div>
+  </div>
+
+  <!-- Totals Bar -->
+  <div class="totals-bar">
+    <div class="totals-label">Final Score</div>
+    <div class="totals-breakdown">
+      <div class="total-item t-pres">
+        <span class="t-num">___</span>
+        <span class="t-label">Presentation /28</span>
+      </div>
+      <div class="divider-slash">+</div>
+      <div class="total-item t-essay">
+        <span class="t-num">___</span>
+        <span class="t-label">Essay /20</span>
+      </div>
+      <div class="divider-slash">=</div>
+      <div class="total-item t-total">
+        <span class="t-num">___</span>
+        <span class="t-label">Total /48</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grade Scale -->
+  <div class="section-label" style="margin-top:40px;">Grade Scale</div>
+  <div class="grade-scale">
+    <div class="grade-cell">
+      <span class="grade-letter ga">A</span>
+      <span class="grade-range">43&ndash;48 pts</span>
+      <span class="grade-range" style="color:#555; font-size:9px;">90&ndash;100%</span>
+    </div>
+    <div class="grade-cell">
+      <span class="grade-letter gb">B</span>
+      <span class="grade-range">38&ndash;42 pts</span>
+      <span class="grade-range" style="color:#555; font-size:9px;">80&ndash;89%</span>
+    </div>
+    <div class="grade-cell">
+      <span class="grade-letter gc">C</span>
+      <span class="grade-range">34&ndash;37 pts</span>
+      <span class="grade-range" style="color:#555; font-size:9px;">70&ndash;79%</span>
+    </div>
+    <div class="grade-cell">
+      <span class="grade-letter gd">D</span>
+      <span class="grade-range">29&ndash;33 pts</span>
+      <span class="grade-range" style="color:#555; font-size:9px;">60&ndash;69%</span>
+    </div>
+    <div class="grade-cell">
+      <span class="grade-letter gf">F</span>
+      <span class="grade-range">0&ndash;28 pts</span>
+      <span class="grade-range" style="color:#555; font-size:9px;">Below 60%</span>
+    </div>
+  </div>
+
+  <!-- AP Note -->
+  <div class="ap-note">
+    <strong>AP Exam Alignment Note</strong>
+    This project assesses APES Science Practices 1 (Describe, explain, and apply environmental concepts) and Science Practice 6 (Analyze &amp; interpret data) as outlined in the College Board CED. The FRQ Thinking criterion directly mirrors what the AP exam expects: mechanism-based explanations, not surface-level recall. A strong hot take essay is practice for written argumentation under exam conditions.
+  </div>
+
+  <!-- Teacher Comments -->
+  <div class="section-label" style="margin-top:40px;">Teacher Feedback</div>
+  <div style="background: var(--smoke); border: 1px solid #3A3A3A; border-radius: 6px; padding: 20px; min-height: 120px;">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; color: #555; text-transform: uppercase; margin-bottom: 12px;">Comments</div>
+  </div>
+
+  <div class="flame-bar-bottom"></div>
+
+</div>
+</body>
+</html>
